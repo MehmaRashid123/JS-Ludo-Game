@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Simple Ludo Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="ludo">
+    <h1 style="text-decoration: underline;">Welcome to LUDO GAME 🎲🎲</h1>
+    
+    <div class="dice">
+      <button id="rollBtn">Roll Dice</button>
+      <p id="result"></p>
+      <img id="diceImg" src="" alt="Dice Image">
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("rollBtn").onclick = function () {
+      let userInput = +prompt("Enter a number between 1 to 6");
+      let random = Math.ceil(Math.random() * 6);
+      let result = document.getElementById("result");
+      let diceImg = document.getElementById("diceImg");
+
+      if (userInput >= 1 && userInput <= 6) {
+        // Show Dice Image
+        if (random === 1) {
+          diceImg.src = "https://static.vecteezy.com/system/resources/previews/027/388/523/non_2x/white-face-cube-dot-of-game-dice-png.png";
+        }
+        if (random === 2) {
+          diceImg.src = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQqD6PlwHmA6rRzqvd4KwGUleBT2BgYgZPSql-LjZGRCyGR0y5iG_yK-mOtyTclvyXvyY&usqp=CAU";
+        }
+        if (random === 3) {
+          diceImg.src = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTj9if5r9U15ujthpZlEq0KdKEQCobKTNHTfcFwUgpvaNDrbrELfSp2-OCV2hxKeD5zls0&usqp=CAU";
+        }
+        if (random === 4) {
+          diceImg.src = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgbsxLroD6ZoMxDaRI4v-vUQgMrNXekucfkQ&s";
+        }
+        if (random === 5) {
+          diceImg.src = "https://upload.wikimedia.org/wikipedia/commons/0/08/Dice-5-b.svg";
+        }
+        if (random === 6) {
+          diceImg.src = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSn9DDOH-0D-NAl4n1NIYLXdmZ9gpsvh-ekqA&s";
+        }
+
+        diceImg.style.display = "block";
+
+        if (userInput === random) {
+          result.textContent = "🎉 You win with " + random;
+        } else {
+          result.textContent = "❌ You lose! Your number: " + userInput + ", Dice: " + random;
+        }
+
+      } else {
+        result.textContent = "⚠️ Invalid number! Please enter a number between 1 and 6.";
+        diceImg.style.display = "none";
+      }
+    };
+  </script>
+</body>
+</html>
